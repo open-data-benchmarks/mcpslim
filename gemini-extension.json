@@ -1,0 +1,15 @@
+{
+  "name": "mcpslim",
+  "version": "0.1.0",
+  "description": "100% free transparent MCP proxy & JSON/schema compressor saving 70-85% MCP tokens.",
+  "contextFileName": "SKILL.md",
+  "mcpServers": {
+    "mcpslim": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/cli.js",
+        "mcp"
+      ]
+    }
+  }
+}

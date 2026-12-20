@@ -1,0 +1,42 @@
+{
+  "name": "mcpslim",
+  "version": "0.1.0",
+  "description": "100% free, zero-key transparent MCP proxy wrapper that compresses tools/list schemas and tools/call JSON payloads, cutting Claude Code / Cursor MCP token usage by 70-85%.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Open Data Benchmarks <tools@bestdataapi.com>",
+  "homepage": "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-data-benchmarks/mcpslim.git"
+  },
+  "bin": {
+    "mcpslim": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "SKILL.md",
+    "SECURITY.md",
+    "gemini-extension.json",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/node.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-proxy",
+    "token-optimization",
+    "context-window",
+    "claude-code",
+    "cursor",
+    "json-compression",
+    "schema-compression",
+    "llm-tools",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

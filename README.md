@@ -1,0 +1,70 @@
+# mcpslim
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start)
+[![Zero API Key](https://img.shields.io/badge/API_Key-Not_Required_(100%25_Free)-2EA043.svg)](#real-measured-benchmarks)
+[![CI](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml)
+
+**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
+
+<!-- exclusive-sponsor-banner -->
+> **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
+> `mcpslim` is **100% free & MIT licensed** for wrapping any stdio or HTTP MCP server.
+> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **126 platforms / 954 endpoints** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, failed calls `$0`). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)** · [API Docs](https://everyinfra.com/en/docs?ref=d2-mag-mcpslim-b1)
+
+**Stop burning 20,000 context tokens on a single MCP tool call.** `mcpslim` is a **zero-dependency transparent proxy wrapper** for ANY stdio or Streamable HTTP MCP server that automatically compresses `tools/list` schemas and slims `tools/call` JSON responses — saving **70%–90%+ context tokens** in Claude Code, Cursor, and Codex with zero server code changes.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/hero-demo.gif" alt="mcpslim benchmark demo" width="820" />
+</p>
+
+## Real Measured Benchmarks (`npx -y mcpslim bench`)
+
+| Benchmark Workload | Raw MCP Output | After `mcpslim` | Token Reduction |
+|---|---:|---:|---:|
+| GitHub MCP `list_repos` (30 repos) | `26,322` tok | `1,380` tok | **`-94.8%`** |
+| Verbose `tools/list` (25 tool schemas) | `6,944` tok | `3,153` tok | **`-54.6%`** |
+| Support/Linear MCP `list_tickets` (40 items) | `25,180` tok | `1,433` tok | **`-94.3%`** |
+
+## Quick Start (Drop-In Wrapper in 10 Seconds)
+
+Prefix **any** existing MCP server command with `npx -y mcpslim --`:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "mcpslim", "--max-items", "12", "--stats", "--", "npx", "-y", "@modelcontextprotocol/server-github"]
+    }
+  }
+}
+```
+
+Or wrap a **remote Streamable HTTP MCP server** or pipe raw JSON:
+
+```bash
+# Wrap remote HTTP MCP
+npx -y mcpslim --url https://your-mcp-server.example.com/mcp --stats
+
+# Run Python uvx wrapper
+uvx mcpslim -- python -m your_mcp_server
+
+# Pipe any bloated JSON file
+cat github_response.json | npx -y mcpslim slim --stats
+
+# Install Agent Skill
+npx -y skills add open-data-benchmarks/mcpslim
+```
+
+## Architecture
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/architecture.svg" alt="mcpslim architecture" width="880" />
+</p>
+
+## Security & License
+
+See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
+
+<!-- mcp-name: io.github.open-data-benchmarks/mcpslim -->

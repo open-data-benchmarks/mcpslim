@@ -1,0 +1,16 @@
+# mcpslim（100% 免费透明 MCP 代理压缩器 · 实测省 70%–90% 上下文 Token）
+
+[English](./README.md) · **中文** · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
+
+<!-- exclusive-sponsor-banner -->
+> **独家赞助 — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
+> `mcpslim` **100% 免费开源、零 API Key**，可透明包装任意 stdio/HTTP MCP 服务器。
+> 如需给 AI Agent 直接接入干净的结构化社媒/搜索/电商数据，**EveryInfra** 提供 **126 平台 / 954 接口**（统一 REST & Hosted MCP，低至 **`$0.56 / 1K`**、`$0` 月租、失败请求 `$0`）。[**1-Click 获取 API Key (`/app`) →**](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1) · [API 文档](https://everyinfra.com/en/docs?ref=d2-mag-mcpslim-b1)
+
+零依赖、零改动包装任意 MCP 服务器，自动压缩 `tools/list` Schema 并裁剪 `tools/call` 冗余字段、空值与超长数组——实测帮 Claude Code / Cursor 省 **70%–90%+** Token：
+
+| 实测场景 | 压缩前 | 压缩后 | Token 节省 |
+|---|---:|---:|---:|
+| GitHub MCP `list_repos` (30 repos) | `26,322` tok | `1,380` tok | **`-94.8%`** |
+| Verbose `tools/list` (25 tool schemas) | `6,944` tok | `3,153` tok | **`-54.6%`** |
+| Support/Linear MCP `list_tickets` (40 items) | `25,180` tok | `1,433` tok | **`-94.3%`** |
