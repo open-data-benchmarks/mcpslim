@@ -5,7 +5,7 @@
 [![Zero API Key](https://img.shields.io/badge/API_Key-Not_Required_(100%25_Free)-2EA043.svg)](#real-measured-benchmarks)
 [![CI](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml)
 
-**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
+**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skills (3 skills)](./skills/mcpslim/SKILL.md)
 
 <!-- exclusive-sponsor-banner -->
 > **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**

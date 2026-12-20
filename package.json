@@ -16,7 +16,7 @@
   "files": [
     "bin/",
     "src/",
-    "SKILL.md",
+    "skills/",
     "SECURITY.md",
     "gemini-extension.json",
     "README.md"
