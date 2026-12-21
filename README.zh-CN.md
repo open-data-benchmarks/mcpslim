@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/banner-light.png" />
+    <img alt="mcpslim — Cut Noisy MCP Tool Payloads Up to 94.8%" src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/banner-light.png" width="100%" />
+  </picture>
+</p>
+
 # mcpslim（100% 免费透明 MCP 代理压缩器 · 实测省 70%–90% 上下文 Token）
 
 [English](./README.md) · **中文** · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
