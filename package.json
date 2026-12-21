@@ -19,7 +19,8 @@
     "skills/",
     "SECURITY.md",
     "gemini-extension.json",
-    "README.md"
+    "README.md",
+    "server.json"
   ],
   "scripts": {
     "test": "node --test tests/node.test.mjs"
@@ -38,5 +39,6 @@
   ],
   "engines": {
     "node": ">=18.0.0"
-  }
+  },
+  "mcpName": "io.github.open-data-benchmarks/mcpslim"
 }

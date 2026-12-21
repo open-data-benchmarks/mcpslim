@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.open-data-benchmarks/mcpslim",
+  "description": "100% free, zero-key transparent MCP proxy wrapper that compresses tools/list schemas and tools/call ",
+  "repository": {
+    "url": "https://github.com/open-data-benchmarks/mcpslim",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mcpslim-proxy",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcpslim.bestdataapi.com/mcp"
+    }
+  ]
+}
