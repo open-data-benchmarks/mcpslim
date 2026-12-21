@@ -28,32 +28,35 @@
 
 ## Quick Start (Drop-In Wrapper in 10 Seconds)
 
-Prefix **any** existing MCP server command with `npx -y mcpslim --`:
+Prefix **any** existing MCP server command with `uvx mcpslim-proxy --` (PyPI) or `npx -y github:open-data-benchmarks/mcpslim --` (Node.js):
 
 ```json
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "mcpslim", "--max-items", "12", "--stats", "--", "npx", "-y", "@modelcontextprotocol/server-github"]
+      "command": "uvx",
+      "args": ["mcpslim-proxy", "--", "npx", "-y", "@modelcontextprotocol/server-github"]
     }
   }
 }
 ```
 
-Or wrap a **remote Streamable HTTP MCP server** or pipe raw JSON:
+Or run the Node.js proxy (supports remote Streamable HTTP MCP, `--max-items`, `--stats`, and `bench`):
 
 ```bash
-# Wrap remote HTTP MCP
-npx -y mcpslim --url https://your-mcp-server.example.com/mcp --stats
+# Run measured benchmark suite locally
+npx -y github:open-data-benchmarks/mcpslim bench
 
-# Run Python uvx wrapper
+# Wrap remote Streamable HTTP MCP
+npx -y github:open-data-benchmarks/mcpslim --url https://your-mcp-server.example.com/mcp --stats
+
+# Wrap any Python or Node stdio MCP via PyPI uvx
 uvx mcpslim-proxy -- python -m your_mcp_server
 
 # Pipe any bloated JSON file
-cat github_response.json | npx -y mcpslim slim --stats
+cat github_response.json | uvx mcpslim-proxy slim
 
-# Install Agent Skill
+# Install all 3 vertical Agent Skills (Claude Code / Cursor / Codex)
 npx -y skills add open-data-benchmarks/mcpslim
 ```
 
