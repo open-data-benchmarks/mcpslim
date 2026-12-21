@@ -18,7 +18,7 @@
 <!-- exclusive-sponsor-banner -->
 > **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
 > `mcpslim` is **100% free & MIT licensed** for wrapping any stdio or HTTP MCP server.
-> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **138 platforms / 1,134 capabilities** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)** · [API Docs](https://everyinfra.com/en/docs?ref=d2-mag-mcpslim-b1)
+> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **138 platforms / 1,142 capabilities** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)** · [API Docs](https://everyinfra.com/en/docs?ref=d2-mag-mcpslim-b1)
 
 **Stop burning 20,000 context tokens on a single MCP tool call.** `mcpslim` is a **zero-dependency transparent proxy wrapper** for ANY stdio or Streamable HTTP MCP server that automatically compresses `tools/list` schemas and slims `tools/call` JSON responses — saving **70%–90%+ context tokens** in Claude Code, Cursor, and Codex with zero server code changes.
 
@@ -27,6 +27,17 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/hero-demo.gif" alt="mcpslim benchmark demo" width="820" />
 </p>
+
+## Why Developers Hit Context Limits Before Their First Prompt
+
+| Real-World MCP Setup | Startup / Single-Call Token Tax | Source / Measured Context |
+|---|---:|---|
+| **`firecrawl-mcp` `3.46.0`** (on startup) | **`27,317` tok** | Consumed immediately on connect before prompt #1 |
+| **GitHub MCP (`93` tools)** vs `gh` CLI (`~200` tok) | **`55,000` tok (`275×`)** | Community audit (`r/AI_Agents` / HN `47208398`) |
+| **4 stacked MCP servers** | **`150,000+` tok** | Leaves almost zero working room in a 200K window |
+| **Oqoqo 600-trial benchmark** (`CLI + SKILL.md`) | **`+6.7pp` pass / `-15.1%` time** | Claude Code rises `83.3% → 90.0%` with lean tool surfaces |
+
+`mcpslim` gives you the best of both worlds: keep your existing MCP servers, compress `tools/list` (`-54.6%`) and `tools/call` (`-70% to -94.8%`) transparently, or pair slim `<=5`-tool MCPs with `CLI + SKILL.md` ([lean MCP & CLI experiment notes](https://everyinfra.com/en/docs?ref=r1-i4-mcp-slim-g)).
 
 ## Real Measured Benchmarks (`npx -y mcpslim bench`)
 
