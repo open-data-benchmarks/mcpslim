@@ -22,6 +22,8 @@
 
 **Stop burning 20,000 context tokens on a single MCP tool call.** `mcpslim` is a **zero-dependency transparent proxy wrapper** for ANY stdio or Streamable HTTP MCP server that automatically compresses `tools/list` schemas and slims `tools/call` JSON responses — saving **70%–90%+ context tokens** in Claude Code, Cursor, and Codex with zero server code changes.
 
+> **Why schema & payload slimming matters (`arXiv:2602.14878v3`):** Empirical analysis of production MCP servers found **`97.1%`** of tool descriptions contain description smells, and blindly bloating tool documentation increases agent reasoning steps by **`+67.46%`** with **`16.67%`** task regressions. Keeping `tools/list` crisp and `tools/call` payloads lean directly improves both speed and accuracy.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/hero-demo.gif" alt="mcpslim benchmark demo" width="820" />
 </p>
