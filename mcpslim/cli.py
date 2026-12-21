@@ -19,8 +19,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             try:
                 out = slim_rpc_message(json.loads(s))
-                sys.stdout.write(json.dumps(out, separators=(",", ":")) + "
-")
+                sys.stdout.write(json.dumps(out, separators=(",", ":")) + "\n")
             except Exception:
                 sys.stdout.write(line)
             sys.stdout.flush()
@@ -29,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         raw = Path(args[1]).read_text(encoding="utf-8") if len(args) > 1 else sys.stdin.read()
         print(json.dumps(slim_value(json.loads(raw)), separators=(",", ":")))
         return 0
-    print("mcpslim v0.1.0: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json]")
+    print("mcpslim v0.1.1: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json]")
     return 0
 
 

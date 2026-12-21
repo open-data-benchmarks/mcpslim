@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcpslim-proxy"
-version = "0.1.0"
+version = "0.1.1"
 description = "100% free, zero-key transparent MCP proxy wrapper that cuts Claude Code / Cursor MCP token usage by 70-85% via automatic schema compression and JSON payload slimming."
 readme = "README.md"
 license = "MIT"

@@ -1,6 +1,6 @@
 {
   "name": "mcpslim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "100% free, zero-key transparent MCP proxy wrapper that compresses tools/list schemas and tools/call JSON payloads, cutting Claude Code / Cursor MCP token usage by 70-85%.",
   "type": "module",
   "license": "MIT",
