@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcpslim"
+name = "mcpslim-proxy"
 version = "0.1.0"
 description = "100% free, zero-key transparent MCP proxy wrapper that cuts Claude Code / Cursor MCP token usage by 70-85% via automatic schema compression and JSON payload slimming."
 readme = "README.md"
@@ -19,6 +19,7 @@ classifiers = [
 
 [project.scripts]
 mcpslim = "mcpslim.cli:main"
+mcpslim-proxy = "mcpslim.cli:main"
 
 [project.urls]
 Homepage = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1"

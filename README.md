@@ -48,7 +48,7 @@ Or wrap a **remote Streamable HTTP MCP server** or pipe raw JSON:
 npx -y mcpslim --url https://your-mcp-server.example.com/mcp --stats
 
 # Run Python uvx wrapper
-uvx mcpslim -- python -m your_mcp_server
+uvx mcpslim-proxy -- python -m your_mcp_server
 
 # Pipe any bloated JSON file
 cat github_response.json | npx -y mcpslim slim --stats

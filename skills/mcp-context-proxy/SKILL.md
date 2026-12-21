@@ -8,5 +8,5 @@ Wrap any local stdio or remote Streamable HTTP MCP server without modifying serv
 
 ```bash
 npx -y mcpslim --url https://your-mcp.example.com/mcp --max-desc 64 --stats
-uvx mcpslim -- python -m your_mcp_server
+uvx mcpslim-proxy -- python -m your_mcp_server
 ```
