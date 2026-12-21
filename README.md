@@ -81,6 +81,17 @@ cat github_response.json | uvx mcpslim-proxy slim
 npx -y skills add open-data-benchmarks/mcpslim
 ```
 
+## Zero-Install Remote MCP & Live Directory Badges
+
+- **Hosted Streamable HTTP MCP (`11/11` Verified, `$0`):** `https://mcpslim.bestdataapi.com/mcp` ([MCP Checkup Live Report](https://mcpcheckup.com/check/bestdataapi/mcpslim))
+- **Agent Skills Directory:** [skills.sh](https://skills.sh/open-data-benchmarks/mcpslim) · [Agensi Marketplace](https://www.agensi.io/skills/mcpslim-cut-mcp-context-token-usage-by-70-94) · [GitMCP](https://gitmcp.io/open-data-benchmarks/mcpslim)
+
+## Try Asking Your AI Agent (Zero-Config Prompts)
+
+- "Benchmark how many tokens my GitHub MCP list_repos response burns before and after mcpslim."
+- "Wrap my local stdio MCP server with uvx mcpslim-proxy -- and show the tools/list schema reduction."
+- "Slim this 25KB JSON tool response with mcpslim keeping only title, url, and status fields."
+
 ## Architecture
 
 <p align="center">
