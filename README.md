@@ -28,6 +28,22 @@
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/hero-demo.gif" alt="mcpslim benchmark demo" width="820" />
 </p>
 
+
+<!-- meka-ux-1click -->
+### 1-Click MCP Install & Instant Preview
+
+<p>
+  <a href="https://cursor.com/en/install-mcp?name=mcpslim&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJtY3BzbGltLXByb3h5IiwiLS0iLCJucHgiLCIteSIsIkBtb2RlbGNvbnRleHRwcm90b2NvbC9zZXJ2ZXItZXZlcnl0aGluZyJdfQ=="><img src="https://img.shields.io/badge/Install%20MCP-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=mcpslim&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22mcpslim-proxy%22%2C%22--%22%2C%22npx%22%2C%22-y%22%2C%22%40modelcontextprotocol/server-everything%22%5D%7D"><img src="https://img.shields.io/badge/Install%20MCP-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
+  <a href="https://everyinfra.com/app?ref=d2-mag-mcpslim-b1"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
+</p>
+
+```text
+$ uvx mcpslim-proxy slim bloated_tool_response.json
+{"items":[{"id":"1","title":"Compact JSON"}],"_trimmed_pct":84.2}
+```
+<!-- /meka-ux-1click -->
+
 ## Why Developers Hit Context Limits Before Their First Prompt
 
 | Real-World MCP Setup | Startup / Single-Call Token Tax | Source / Measured Context |
