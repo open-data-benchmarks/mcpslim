@@ -13,7 +13,7 @@
 <!-- exclusive-sponsor-banner -->
 > **独家赞助 — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
 > `mcpslim` **100% 免费开源、零 API Key**，可透明包装任意 stdio/HTTP MCP 服务器。
-> 如需给 AI Agent 直接接入干净的结构化社媒/搜索/电商数据，**EveryInfra** 提供 **138 平台 / 1,142 能力**（统一 REST & Hosted MCP，低至 **`$0.56 / 1K`**、`$0` 月租、失败请求 `$0`）。[**1-Click 获取 API Key (`/app`) →**](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1) · [API 文档](https://everyinfra.com/en/docs?ref=d2-mag-mcpslim-b1)
+> 如需给 AI Agent 直接接入干净的结构化社媒/搜索/电商数据，**EveryInfra** 提供 **139 平台 / 1,151 能力**（统一 REST & Hosted MCP，低至 **`$0.56 / 1K`**、`$0` 月租、单 Key 花费上限）。[**1-Click 获取 API Key (`/app`) →**](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)
 
 零依赖、零改动包装任意 MCP 服务器，自动压缩 `tools/list` Schema 并裁剪 `tools/call` 冗余字段、空值与超长数组——实测帮 Claude Code / Cursor 省 **70%–90%+** Token：
 
@@ -29,4 +29,4 @@
 - `firecrawl-mcp 3.46.0`：启动连接即消耗 **`27,317` tokens**（尚未发第一条指令）；
 - GitHub MCP（93 工具）：启动即占 **`55,000` tokens**（对比 `gh` CLI 约 `200` tokens 高 **`275×`**）；
 - 叠挂 4 个臃肿 MCP 轻松突破 **`150,000+` tokens**；Oqoqo 600 次基准显示精简 `CLI + SKILL.md` 在 Claude Code 上通过率由 `83.3% → 90.0%`、耗时 `-15.1%`；
-- 用 `mcpslim` 透明包裹现有 MCP，可在零改服务端代码前提下把 `tools/list` 压减 `-54.6%`、`tools/call` 压减 `-70% ~ -94.8%`（详见 [EveryInfra 文档](https://everyinfra.com/en/docs?ref=r1-i4-mcp-slim-g)）。
+- 用 `mcpslim` 透明包裹现有 MCP，可在零改服务端代码前提下把 `tools/list` 压减 `-54.6%`、`tools/call` 压减 `-70% ~ -94.8%`（详见 [EveryInfra 文档](https://everyinfra.com/app?ref=r1-i4-mcp-slim-g)）。

@@ -10,6 +10,6 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · **Русский** · [Español](./README.es.md)
 
-> **Эксклюзивный спонсор — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)** (138 платформ / 1,142 возможностей, от `$0.56/1K`, `$0/мес`) · [Открыть `/app`](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1) · [Документация](https://everyinfra.com/en/docs?ref=d2-mag-mcpslim-b1)
+> **Эксклюзивный спонсор — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)** (139 платформ / 1,151 возможностей, от `$0.56/1K`, `$0/мес`) · [Открыть `/app`](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)
 
 100% бесплатный прозрачный прокси-обёртка для любого stdio/HTTP MCP-сервера, сокращающий расход токенов в Claude Code и Cursor на **70–90%**.
