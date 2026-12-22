@@ -22,9 +22,9 @@ mcpslim = "mcpslim.cli:main"
 mcpslim-proxy = "mcpslim.cli:main"
 
 [project.urls]
-Homepage = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1"
+Homepage = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en"
 Repository = "https://github.com/open-data-benchmarks/mcpslim"
-Documentation = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1"
+Documentation = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en"
 
 [tool.setuptools.packages.find]
 include = ["mcpslim*"]

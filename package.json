@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "author": "Open Data Benchmarks <tools@bestdataapi.com>",
-  "homepage": "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1",
+  "homepage": "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en",
   "repository": {
     "type": "git",
     "url": "https://github.com/open-data-benchmarks/mcpslim.git"

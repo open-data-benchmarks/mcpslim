@@ -16,9 +16,9 @@
 **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skills (3 skills)](./skills/mcpslim/SKILL.md)
 
 <!-- exclusive-sponsor-banner -->
-> **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
+> **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)**
 > `mcpslim` is **100% free & MIT licensed** for wrapping any stdio or HTTP MCP server.
-> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **145 platforms / 1,269 data capabilities & 17 AI search tools** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
+> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **145 platforms / 1,274 data capabilities & 17 AI search tools** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)**
 
 **Stop burning 20,000 context tokens on a single MCP tool call.** `mcpslim` is a **zero-dependency transparent proxy wrapper** for ANY stdio or Streamable HTTP MCP server that automatically compresses `tools/list` schemas and slims `tools/call` JSON responses — saving **70%–90%+ context tokens** in Claude Code, Cursor, and Codex with zero server code changes.
 
@@ -35,7 +35,7 @@
 <p>
   <a href="https://cursor.com/en/install-mcp?name=mcpslim&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJtY3BzbGltLXByb3h5IiwiLS0iLCJucHgiLCIteSIsIkBtb2RlbGNvbnRleHRwcm90b2NvbC9zZXJ2ZXItZXZlcnl0aGluZyJdfQ=="><img src="https://img.shields.io/badge/Install%20MCP-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=mcpslim&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22mcpslim-proxy%22%2C%22--%22%2C%22npx%22%2C%22-y%22%2C%22%40modelcontextprotocol/server-everything%22%5D%7D"><img src="https://img.shields.io/badge/Install%20MCP-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
-  <a href="https://everyinfra.com/app?ref=d2-mag-mcpslim-b1"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
+  <a href="https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
 </p>
 
 ```text
@@ -53,7 +53,7 @@ $ uvx mcpslim-proxy slim bloated_tool_response.json
 | **4 stacked MCP servers** | **`150,000+` tok** | Leaves almost zero working room in a 200K window |
 | **Oqoqo 600-trial benchmark** (`CLI + SKILL.md`) | **`+6.7pp` pass / `-15.1%` time** | Claude Code rises `83.3% → 90.0%` with lean tool surfaces |
 
-`mcpslim` gives you the best of both worlds: keep your existing MCP servers, compress `tools/list` (`-54.6%`) and `tools/call` (`-70% to -94.8%`) transparently, or pair slim `<=5`-tool MCPs with `CLI + SKILL.md` ([lean MCP & CLI experiment notes](https://everyinfra.com/app?ref=r1-i4-mcp-slim-g)).
+`mcpslim` gives you the best of both worlds: keep your existing MCP servers, compress `tools/list` (`-54.6%`) and `tools/call` (`-70% to -94.8%`) transparently, or pair slim `<=5`-tool MCPs with `CLI + SKILL.md` ([lean MCP & CLI experiment notes](https://everyinfra.com/app?ref=r1-i4-mcp-slim-g&ui_locales=en)).
 
 ## Real Measured Benchmarks (`npx -y mcpslim bench`)
 
@@ -121,7 +121,7 @@ See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**145 platforms · 1,269 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)):
+Verified against EveryInfra's live catalog (**145 platforms · 1,274 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)):
 
 - [Claude Code MCP Context Bloat: mcpslim vs. 10-Tool MCP Benchmark](https://everyinfra.com/en/blog/claude-code-mcp-context-bloat-mcpslim-vs-10-tool-mcp?ref=d2-mag-mcpslim-b1)
 - [Python AI Visibility Dashboard Across 6 Engines](https://everyinfra.com/en/blog/python-ai-visibility-dashboard-6-engines?ref=d2-mag-mcpslim-b1)

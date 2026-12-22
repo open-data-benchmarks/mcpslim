@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from .core import slim_rpc_message, slim_value
 
-HINT_URL = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1"
+HINT_URL = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en"
 
 
 def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
