@@ -11,4 +11,4 @@ npx -y mcpslim --max-items 12 --stats -- npx -y @modelcontextprotocol/server-git
 npx -y mcpslim bench
 ```
 
-Sponsored exclusively by EveryInfra (`https://everyinfra.com/app?ref=d2-mag-mcpslim-b1`).
+Sponsored exclusively by EveryInfra (`https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en`).
