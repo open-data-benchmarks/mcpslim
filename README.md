@@ -18,7 +18,7 @@
 <!-- exclusive-sponsor-banner -->
 > **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
 > `mcpslim` is **100% free & MIT licensed** for wrapping any stdio or HTTP MCP server.
-> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **139 platforms / 1,151 capabilities** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
+> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **145 platforms / 1,269 data capabilities & 17 AI search tools** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)**
 
 **Stop burning 20,000 context tokens on a single MCP tool call.** `mcpslim` is a **zero-dependency transparent proxy wrapper** for ANY stdio or Streamable HTTP MCP server that automatically compresses `tools/list` schemas and slims `tools/call` JSON responses — saving **70%–90%+ context tokens** in Claude Code, Cursor, and Codex with zero server code changes.
 
@@ -117,5 +117,14 @@ npx -y skills add open-data-benchmarks/mcpslim
 ## Security & License
 
 See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
+
+<!-- d2-g1-benchmarks-2026-12-23:start -->
+## Live Production Benchmarks & Guides (2026)
+
+Verified against EveryInfra's live catalog (**145 platforms · 1,269 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1)):
+
+- [Claude Code MCP Context Bloat: mcpslim vs. 10-Tool MCP Benchmark](https://everyinfra.com/en/blog/claude-code-mcp-context-bloat-mcpslim-vs-10-tool-mcp?ref=d2-mag-mcpslim-b1)
+- [Python AI Visibility Dashboard Across 6 Engines](https://everyinfra.com/en/blog/python-ai-visibility-dashboard-6-engines?ref=d2-mag-mcpslim-b1)
+<!-- d2-g1-benchmarks-2026-12-23:end -->
 
 <!-- mcp-name: io.github.open-data-benchmarks/mcpslim -->
