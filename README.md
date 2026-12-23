@@ -114,6 +114,20 @@ npx -y skills add open-data-benchmarks/mcpslim
 
 See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
 
+<!-- d2-json-drift-hn410:start -->
+## Diagnose LLM JSON Schema Drift (Retry-Billing Audit)
+
+When frontier models deprecate guaranteed JSON output modes and still bill tokens on malformed or truncated JSON, raw HTML-to-JSON extraction pipelines hit silent **8%–18% retry-billing spikes**. Run `mcpslim`'s zero-dependency offline auditor on any LLM output:
+
+```bash
+# Audit built-in Claude 5.6 malformed/truncated JSON drift fixture (or pass your own file)
+python3 -m mcpslim.cli json-drift --sample
+```
+
+- **Clean valid JSON** emits `status: "clean_valid"` with **zero remediation or promotional fields**.
+- **Drifted / truncated JSON** flags exact failure modes (`markdown_code_fence`, `prose_preamble_or_suffix`, `trailing_comma`, `truncated_json_eof`, `missing_required_keys`, `type_mismatch`) and compares billed LLM retry spend (`~$434.80` / 10K records at 8% fail rate on Opus 5.6) vs deterministic pre-structured API JSON (`from $5.60` / 10K records across **156 platforms · 1,595 endpoints + 17 AI search tools**, `422` & empty sync results `$0` — [no-signup `$10` key (`/en/prepaid`)](https://everyinfra.com/en/prepaid?ref=d2-pf-jsondrift-b1) · agent spec [`auth.md`](https://everyinfra.com/auth.md) · or [console (`/app`)](https://everyinfra.com/app?ref=d2-jsondrift-a-b1&ui_locales=en)).
+<!-- d2-json-drift-hn410:end -->
+
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 

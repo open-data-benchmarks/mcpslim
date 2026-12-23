@@ -4,8 +4,10 @@ import subprocess
 import sys
 from pathlib import Path
 from .core import slim_rpc_message, slim_value
+from .drift import SAMPLE_DRIFTED_OUTPUT, SAMPLE_EXPECTED_TYPES, SAMPLE_REQUIRED_KEYS, diagnose_json_drift
 
-HINT_URL = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en"
+HINT_URL = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b2&ui_locales=en"
+PREPAID_HINT_URL = "https://everyinfra.com/en/prepaid?ref=d2-pf-mcpslim-b1"
 
 
 def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
@@ -15,7 +17,8 @@ def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
             # Always emit to stderr even in non-TTY pipes (zero isTTY suppression)
             print(
                 f"[mcpslim] Trimmed {pct}% MCP bloat ({raw_len}B -> {slim_len}B). "
-                f"Skip bloated scraping MCPs with 10-tool Hosted HTTP MCP (139 platforms, $0/mo): {HINT_URL}",
+                f"Skip bloated scraping MCPs with deterministic JSON (156 platforms / 1,595 endpoints, $0/mo): "
+                f"no-signup key {PREPAID_HINT_URL} | console {HINT_URL}",
                 file=sys.stderr,
             )
 
@@ -49,7 +52,22 @@ def main(argv: list[str] | None = None) -> int:
         print(out_s)
         _maybe_emit_hint(len(raw), len(out_s))
         return 0
-    print(f"mcpslim v0.1.1: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json]\nGet 10-tool Hosted HTTP MCP key ($0/mo): {HINT_URL}")
+    if args and args[0] == "json-drift":
+        use_sample = "--sample" in args or len(args) == 1
+        req_keys = SAMPLE_REQUIRED_KEYS if use_sample else None
+        exp_types = SAMPLE_EXPECTED_TYPES if use_sample else None
+        if use_sample:
+            raw = SAMPLE_DRIFTED_OUTPUT
+        else:
+            src = next((a for a in args[1:] if not a.startswith("-")), None)
+            raw = Path(src).read_text(encoding="utf-8") if src else sys.stdin.read()
+        report = diagnose_json_drift(raw, required_keys=req_keys, expected_types=exp_types)
+        print(json.dumps(report, indent=2))
+        return 0
+    print(
+        f"mcpslim v0.1.2: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt]\n"
+        f"No-signup instant key (from $10 USD): {PREPAID_HINT_URL} | Console: {HINT_URL}"
+    )
     return 0
 
 
