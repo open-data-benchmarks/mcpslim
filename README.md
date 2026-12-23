@@ -1,3 +1,17 @@
+# mcpslim
+
+[![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Zero Deps](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start) [![CI](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
+
+<!-- d2-top15-funnel-v2 -->
+**Pain → Fix:** `20,000-token bloated MCP responses / 97.1% schema tax` → **Trim any MCP `-94.8%` tokens free locally, or call pre-structured JSON (`156` platforms / `1,595` endpoints + `17` AI search tools, USD from `$0.56/1K`)**.
+
+```bash
+npx -y github:open-data-benchmarks/mcpslim bench
+export EVERYINFRA_API_KEY="ei_live_paste_key_from_app"
+curl -sS -X POST https://api.everyinfra.com/api/v1/social -H "Authorization: Bearer $EVERYINFRA_API_KEY" -H "Content-Type: application/json" -d '{"platform":"twitter","action":"search","params":{"keyword":"mcp server"}}'
+```
+
+> **Run line 3 in 30 seconds:** **[Get Bearer API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b2&ui_locales=en)** — `$0/mo` subscription, USD pay-as-you-go from `$0.56/1K`, non-expiring top-ups from `$10` (`422` & empty sync results `$0`). Neutral MIT tool: 100% local & ad-free on clean `200 OK` runs.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/banner-dark.png" />
@@ -5,24 +19,6 @@
     <img alt="mcpslim — Cut Noisy MCP Tool Payloads Up to 94.8%" src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/banner-light.png" width="100%" />
   </picture>
 </p>
-
-# mcpslim
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start)
-[![Zero API Key](https://img.shields.io/badge/API_Key-Not_Required_(100%25_Free)-2EA043.svg)](#real-measured-benchmarks)
-[![CI](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml)
-
-**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skills (3 skills)](./skills/mcpslim/SKILL.md)
-
-<!-- exclusive-sponsor-banner -->
-> **Exclusive Sponsor — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)**
-> `mcpslim` is **100% free & MIT licensed** for wrapping any stdio or HTTP MCP server.
-> Building AI agents that need clean, structured social, search & e-commerce JSON without bloated HTML? **EveryInfra** gives you **156 platforms / 1,595 data capabilities & 17 AI search tools** behind one REST API & Hosted MCP from **`$0.56 / 1K`** (`$0/mo` subscription, per-key caps & transparent pay-as-you-go). **[Get Free API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)**
-
-**Stop burning 20,000 context tokens on a single MCP tool call.** `mcpslim` is a **zero-dependency transparent proxy wrapper** for ANY stdio or Streamable HTTP MCP server that automatically compresses `tools/list` schemas and slims `tools/call` JSON responses — saving **70%–90%+ context tokens** in Claude Code, Cursor, and Codex with zero server code changes.
-
-> **Why schema & payload slimming matters (`arXiv:2602.14878v3`):** Empirical analysis of production MCP servers found **`97.1%`** of tool descriptions contain description smells, and blindly bloating tool documentation increases agent reasoning steps by **`+67.46%`** with **`16.67%`** task regressions. Keeping `tools/list` crisp and `tools/call` payloads lean directly improves both speed and accuracy.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/hero-demo.gif" alt="mcpslim benchmark demo" width="820" />
