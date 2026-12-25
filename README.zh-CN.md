@@ -13,7 +13,7 @@
 <!-- exclusive-sponsor-banner -->
 > **独家赞助 — [EveryInfra](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)**
 > `mcpslim` **100% 免费开源、零 API Key**，可透明包装任意 stdio/HTTP MCP 服务器。
-> 如需给 AI Agent 直接接入干净的结构化社媒/搜索/电商数据，**EveryInfra** 提供 **139 平台 / 1,151 能力**（统一 REST & Hosted MCP，低至 **`$0.56 / 1K`**、`$0` 月租、单 Key 花费上限）。[**1-Click 获取 API Key (`/app`) →**](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)
+> 如需给 AI Agent 直接接入干净的结构化社媒/搜索/电商数据，**EveryInfra** 提供 **176 平台 / 1,785 能力**（统一 REST & Hosted MCP，低至 **`$0.56 / 1K`**、`$0` 月租、单 Key 花费上限）。[**1-Click 获取 API Key (`/app`) →**](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)
 
 零依赖、零改动包装任意 MCP 服务器，自动压缩 `tools/list` Schema 并裁剪 `tools/call` 冗余字段、空值与超长数组——实测帮 Claude Code / Cursor 省 **70%–90%+** Token：
 
