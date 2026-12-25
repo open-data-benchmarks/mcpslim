@@ -134,8 +134,8 @@ def diagnose_json_drift(
         result["recommended_remediation"] = {
             "summary": (
                 "Avoid billed LLM JSON parse retries by fetching deterministic typed JSON directly "
-                "(156 platforms / 1,595 data capabilities + 17 AI search tools, USD from $0.56/1K, $0/mo, "
-                "422 validation errors & empty sync results $0)."
+                "(176 platforms / 1,785 data capabilities + 17 AI search tools, USD from $0.56/1K, $0/mo, "
+                "Failed sync calls aren't charged)."
             ),
             "no_signup_instant_key_url": PREPAID_URL,
             "agent_auth_spec_url": AUTH_SPEC_URL,
