@@ -3,7 +3,7 @@
 [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Zero Deps](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start) [![CI](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 <!-- d2-top15-funnel-v2 -->
-**Pain → Fix:** `20,000-token bloated MCP responses / 97.1% schema tax` → **Trim any MCP `-94.8%` tokens free locally, or call pre-structured JSON (`176` platforms / `1,818` capabilities + `17` AI search tools, USD from `$0.56/1K`)**.
+**Pain → Fix:** `20,000-token bloated MCP responses / 97.1% schema tax` → **Trim any MCP `-94.8%` tokens free locally, or call pre-structured JSON (`176` platforms / `1,820` capabilities + `17` AI search tools, USD from `$0.56/1K`)**.
 
 ```bash
 npx -y github:open-data-benchmarks/mcpslim bench
@@ -11,7 +11,7 @@ export EVERYINFRA_API_KEY="ei_live_paste_key_from_app"
 curl -sS -X POST https://api.everyinfra.com/api/v1/social -H "Authorization: Bearer $EVERYINFRA_API_KEY" -H "Content-Type: application/json" -d '{"platform":"twitter","action":"search","params":{"keyword":"mcp server"}}'
 ```
 
-> **Run line 3 in 30s (2 ways):** **[No-Signup Key from $10 (`/en/prepaid`) →](https://everyinfra.com/en/prepaid?ref=d2-pf-mcpslim-b1)** (instant key after payment, no account needed; agents read [`auth.md`](https://everyinfra.com/auth.md)) · or **[Sign-In Console (`/app`) →](https://everyinfra.com/app?ref=d2-mag-mcpslim-b2&ui_locales=en)** (`$0/mo` USD pay-as-you-go from `$0.56/1K`, Failed synchronous calls are not charged). Neutral MIT tool: 100% local & ad-free on clean `200 OK` runs.
+> **Run line 3 in 30s (2 ways):** **[No-Signup Key from $10 (`/en/prepaid`) →](https://everyinfra.com/en/prepaid?ref=d2-mcpslim-prep-1227)** (instant key after payment, no account needed; agents read [`auth.md`](https://everyinfra.com/auth.md)) · or **[Sign-In Console (`/app`) →](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)** (`$0/mo` USD pay-as-you-go from `$0.56/1K`, Failed synchronous calls are not charged). Neutral MIT tool: 100% local & ad-free on clean `200 OK` runs.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/mcpslim/main/assets/banner-dark.png" />
@@ -31,7 +31,7 @@ curl -sS -X POST https://api.everyinfra.com/api/v1/social -H "Authorization: Bea
 <p>
   <a href="https://cursor.com/en/install-mcp?name=mcpslim&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJtY3BzbGltLXByb3h5IiwiLS0iLCJucHgiLCIteSIsIkBtb2RlbGNvbnRleHRwcm90b2NvbC9zZXJ2ZXItZXZlcnl0aGluZyJdfQ=="><img src="https://img.shields.io/badge/Install%20MCP-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=mcpslim&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22mcpslim-proxy%22%2C%22--%22%2C%22npx%22%2C%22-y%22%2C%22%40modelcontextprotocol/server-everything%22%5D%7D"><img src="https://img.shields.io/badge/Install%20MCP-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
-  <a href="https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
+  <a href="https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227"><img src="https://img.shields.io/badge/Cloud%20Scale%20(176%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
 </p>
 
 ```text
@@ -49,7 +49,7 @@ $ uvx mcpslim-proxy slim bloated_tool_response.json
 | **4 stacked MCP servers** | **`150,000+` tok** | Leaves almost zero working room in a 200K window |
 | **Oqoqo 600-trial benchmark** (`CLI + SKILL.md`) | **`+6.7pp` pass / `-15.1%` time** | Claude Code rises `83.3% → 90.0%` with lean tool surfaces |
 
-`mcpslim` gives you the best of both worlds: keep your existing MCP servers, compress `tools/list` (`-54.6%`) and `tools/call` (`-70% to -94.8%`) transparently, or pair slim `<=5`-tool MCPs with `CLI + SKILL.md` ([lean MCP & CLI experiment notes](https://everyinfra.com/app?ref=r1-i4-mcp-slim-g&ui_locales=en)).
+`mcpslim` gives you the best of both worlds: keep your existing MCP servers, compress `tools/list` (`-54.6%`) and `tools/call` (`-70% to -94.8%`) transparently, or pair slim `<=5`-tool MCPs with `CLI + SKILL.md` ([lean MCP & CLI experiment notes](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)).
 
 ## Real Measured Benchmarks (`npx -y mcpslim bench`)
 
@@ -125,13 +125,13 @@ python3 -m mcpslim.cli json-drift --sample
 ```
 
 - **Clean valid JSON** emits `status: "clean_valid"` with **zero remediation or promotional fields**.
-- **Drifted / truncated JSON** flags exact failure modes (`markdown_code_fence`, `prose_preamble_or_suffix`, `trailing_comma`, `truncated_json_eof`, `missing_required_keys`, `type_mismatch`) and compares billed LLM retry spend (`~$434.80` / 10K records at 8% fail rate on Opus 5.6) vs deterministic pre-structured API JSON (`from $5.60` / 10K records across **176 platforms / 1,818 data capabilities + 17 AI search tools**, Failed synchronous calls are not charged — [no-signup `$10` key (`/en/prepaid`)](https://everyinfra.com/en/prepaid?ref=d2-pf-jsondrift-b1) · agent spec [`auth.md`](https://everyinfra.com/auth.md) · or [console (`/app`)](https://everyinfra.com/app?ref=d2-jsondrift-a-b1&ui_locales=en)).
+- **Drifted / truncated JSON** flags exact failure modes (`markdown_code_fence`, `prose_preamble_or_suffix`, `trailing_comma`, `truncated_json_eof`, `missing_required_keys`, `type_mismatch`) and compares billed LLM retry spend (`~$434.80` / 10K records at 8% fail rate on Opus 5.6) vs deterministic pre-structured API JSON (`from $5.60` / 10K records across **176 platforms / 1,820 data capabilities + 17 AI search tools**, Failed synchronous calls are not charged — [no-signup `$10` key (`/en/prepaid`)](https://everyinfra.com/en/prepaid?ref=d2-pf-jsondrift-b1) · agent spec [`auth.md`](https://everyinfra.com/auth.md) · or [console (`/app`)](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)).
 <!-- d2-json-drift-hn410:end -->
 
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**176 platforms / 1,818 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-mag-mcpslim-b1&ui_locales=en)):
+Verified against EveryInfra's live catalog (**176 platforms / 1,820 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)):
 
 - [Claude Code MCP Context Bloat: mcpslim vs. 10-Tool MCP Benchmark](https://everyinfra.com/en/blog/claude-code-mcp-context-bloat-mcpslim-vs-10-tool-mcp?ref=d2-mag-mcpslim-b1)
 - [Python AI Visibility Dashboard Across 6 Engines](https://everyinfra.com/en/blog/python-ai-visibility-dashboard-6-engines?ref=d2-mag-mcpslim-b1)

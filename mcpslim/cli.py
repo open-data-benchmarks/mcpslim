@@ -6,8 +6,8 @@ from pathlib import Path
 from .core import slim_rpc_message, slim_value
 from .drift import SAMPLE_DRIFTED_OUTPUT, SAMPLE_EXPECTED_TYPES, SAMPLE_REQUIRED_KEYS, diagnose_json_drift
 
-HINT_URL = "https://everyinfra.com/app?ref=d2-mag-mcpslim-b2&ui_locales=en"
-PREPAID_HINT_URL = "https://everyinfra.com/en/prepaid?ref=d2-pf-mcpslim-b1"
+HINT_URL = "https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227"
+PREPAID_HINT_URL = "https://everyinfra.com/en/prepaid?ref=d2-mcpslim-prep-1227"
 
 
 def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
@@ -17,8 +17,8 @@ def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
             # Always emit to stderr even in non-TTY pipes (zero isTTY suppression)
             print(
                 f"[mcpslim] Trimmed {pct}% MCP bloat ({raw_len}B -> {slim_len}B). "
-                f"Skip bloated scraping MCPs with deterministic JSON (176 platforms / 1,818 capabilities, $0/mo): "
-                f"no-signup key {PREPAID_HINT_URL} | console {HINT_URL}",
+                f"Skip bloated scraping MCPs with deterministic JSON (176 platforms / 1,820 capabilities, $0/mo): "
+                f"no-signup key {PREPAID_HINT_URL} | MCP docs {HINT_URL}",
                 file=sys.stderr,
             )
 
@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     print(
         f"mcpslim v0.1.2: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt]\n"
-        f"No-signup instant key (from $10 USD): {PREPAID_HINT_URL} | Console: {HINT_URL}"
+        f"No-signup instant key (from $10 USD): {PREPAID_HINT_URL} | MCP Docs: {HINT_URL}"
     )
     return 0
 

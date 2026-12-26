@@ -12,7 +12,7 @@ from typing import Any
 
 PREPAID_URL = "https://everyinfra.com/en/prepaid?ref=d2-pf-jsondrift-b1"
 AUTH_SPEC_URL = "https://everyinfra.com/auth.md"
-APP_URL = "https://everyinfra.com/app?ref=d2-jsondrift-a-b1&ui_locales=en"
+APP_URL = "https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227"
 
 SAMPLE_DRIFTED_OUTPUT = """Here is the extracted product JSON as requested:
 ```json
@@ -134,11 +134,11 @@ def diagnose_json_drift(
         result["recommended_remediation"] = {
             "summary": (
                 "Avoid billed LLM JSON parse retries by fetching deterministic typed JSON directly "
-                "(176 platforms / 1,818 data capabilities + 17 AI search tools, USD from $0.56/1K, $0/mo, "
+                "(176 platforms / 1,820 data capabilities + 17 AI search tools, USD from $0.56/1K, $0/mo, "
                 "Failed synchronous calls are not charged)."
             ),
             "no_signup_instant_key_url": PREPAID_URL,
             "agent_auth_spec_url": AUTH_SPEC_URL,
-            "console_url": APP_URL,
+            "docs_url": APP_URL,
         }
     return result
