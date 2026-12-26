@@ -17,7 +17,7 @@ def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
             # Always emit to stderr even in non-TTY pipes (zero isTTY suppression)
             print(
                 f"[mcpslim] Trimmed {pct}% MCP bloat ({raw_len}B -> {slim_len}B). "
-                f"Skip bloated scraping MCPs with deterministic JSON (176 platforms / 1,785 capabilities, $0/mo): "
+                f"Skip bloated scraping MCPs with deterministic JSON (176 platforms / 1,818 capabilities, $0/mo): "
                 f"no-signup key {PREPAID_HINT_URL} | console {HINT_URL}",
                 file=sys.stderr,
             )
