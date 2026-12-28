@@ -10,6 +10,6 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · **Русский** · [Español](./README.es.md)
 
-> **Эксклюзивный спонсор — [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)** (176 платформ / 1,826 возможностей, от `$0.56/1K`, `$0/мес`) · [Открыть `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)
+> **Эксклюзивный спонсор — [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)** (178 платформ / 1,830 возможностей, от `$0.56/1K`, `$0/мес`) · [Открыть `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)
 
 100% бесплатный прозрачный прокси-обёртка для любого stdio/HTTP MCP-сервера, сокращающий расход токенов в Claude Code и Cursor на **70–90%**.
