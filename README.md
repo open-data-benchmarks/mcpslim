@@ -3,7 +3,7 @@
 [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Zero Deps](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start) [![CI](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/mcpslim/actions/workflows/ci.yml) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 <!-- d2-top15-funnel-v2 -->
-**Pain → Fix:** `20,000-token bloated MCP responses / 97.1% schema tax` → **Trim any MCP `-94.8%` tokens free locally, or call pre-structured JSON (`182` platforms / `1,842` capabilities + `17` AI search tools, USD from `$0.56/1K`)**.
+**Pain → Fix:** `20,000-token bloated MCP responses / 97.1% schema tax` → **Trim any MCP `-94.8%` tokens free locally, or call pre-structured JSON (`183` platforms / `1,872` capabilities + `17` AI search tools, USD from `$0.56/1K`)**.
 
 ```bash
 npx -y github:open-data-benchmarks/mcpslim bench
@@ -125,13 +125,13 @@ python3 -m mcpslim.cli json-drift --sample
 ```
 
 - **Clean valid JSON** emits `status: "clean_valid"` with **zero remediation or promotional fields**.
-- **Drifted / truncated JSON** flags exact failure modes (`markdown_code_fence`, `prose_preamble_or_suffix`, `trailing_comma`, `truncated_json_eof`, `missing_required_keys`, `type_mismatch`) and compares billed LLM retry spend (`~$434.80` / 10K records at 8% fail rate on Opus 5.6) vs deterministic pre-structured API JSON (`from $5.60` / 10K records across **182 platforms / 1,842 data capabilities + 17 AI search tools**, Failed synchronous calls are not charged — [no-signup `$10` key (`/en/prepaid`)](https://everyinfra.com/en/prepaid?ref=d2-pf-jsondrift-b1) · agent spec [`auth.md`](https://everyinfra.com/auth.md) · or [console (`/app`)](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)).
+- **Drifted / truncated JSON** flags exact failure modes (`markdown_code_fence`, `prose_preamble_or_suffix`, `trailing_comma`, `truncated_json_eof`, `missing_required_keys`, `type_mismatch`) and compares billed LLM retry spend (`~$434.80` / 10K records at 8% fail rate on Opus 5.6) vs deterministic pre-structured API JSON (`from $5.60` / 10K records across **183 platforms / 1,872 data capabilities + 17 AI search tools**, Failed synchronous calls are not charged — [no-signup `$10` key (`/en/prepaid`)](https://everyinfra.com/en/prepaid?ref=d2-pf-jsondrift-b1) · agent spec [`auth.md`](https://everyinfra.com/auth.md) · or [console (`/app`)](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)).
 <!-- d2-json-drift-hn410:end -->
 
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**182 platforms / 1,842 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)):
+Verified against EveryInfra's live catalog (**183 platforms / 1,872 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)):
 
 - [Claude Code MCP Context Bloat: mcpslim vs. 10-Tool MCP Benchmark](https://everyinfra.com/en/blog/claude-code-mcp-context-bloat-mcpslim-vs-10-tool-mcp?ref=d2-mag-mcpslim-b1)
 - [Python AI Visibility Dashboard Across 6 Engines](https://everyinfra.com/en/blog/python-ai-visibility-dashboard-6-engines?ref=d2-mag-mcpslim-b1)

@@ -10,6 +10,6 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · **Español**
 
-> **Patrocinador Exclusivo — [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)** (178 plataformas / 1,842 capacidades, desde `$0.56/1K`, `$0/mes`) · [Abrir `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)
+> **Patrocinador Exclusivo — [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)** (178 plataformas / 1,872 capacidades, desde `$0.56/1K`, `$0/mes`) · [Abrir `/app`](https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227)
 
 Proxy transparente 100% gratuito y sin API keys para cualquier servidor MCP (stdio/HTTP) que reduce entre **70% y 90%** el consumo de tokens en Claude Code y Cursor.
