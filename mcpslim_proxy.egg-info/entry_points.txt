@@ -1,0 +1,3 @@
+[console_scripts]
+mcpslim = mcpslim.cli:main
+mcpslim-proxy = mcpslim.cli:main
