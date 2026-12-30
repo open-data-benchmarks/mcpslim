@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2))
         return 0
     print(
-        f"mcpslim v0.1.2: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt]\n"
+        f"mcpslim v0.1.3: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt]\n"
         f"No-signup instant key (from $10 USD): {PREPAID_HINT_URL} | MCP Docs: {HINT_URL}"
     )
     return 0
