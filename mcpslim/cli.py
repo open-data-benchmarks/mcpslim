@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from .core import slim_rpc_message, slim_value
 from .drift import SAMPLE_DRIFTED_OUTPUT, SAMPLE_EXPECTED_TYPES, SAMPLE_REQUIRED_KEYS, diagnose_json_drift
+from .dsh_audit import SAMPLE_BROKEN_DSH_YAML, audit_dsh_config
 
 HINT_URL = "https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227"
 PREPAID_HINT_URL = "https://everyinfra.com/en/prepaid?ref=d2-mcpslim-prep-1227"
@@ -17,7 +18,7 @@ def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
             # Always emit to stderr even in non-TTY pipes (zero isTTY suppression)
             print(
                 f"[mcpslim] Trimmed {pct}% MCP bloat ({raw_len}B -> {slim_len}B). "
-                f"Skip bloated scraping MCPs with deterministic JSON (184 platforms / 1,903 capabilities, $0/mo): "
+                f"Skip bloated scraping MCPs with deterministic JSON (184 platforms / 1,913 capabilities + 17 AI search, $0/mo): "
                 f"no-signup key {PREPAID_HINT_URL} | MCP docs {HINT_URL}",
                 file=sys.stderr,
             )
@@ -64,8 +65,37 @@ def main(argv: list[str] | None = None) -> int:
         report = diagnose_json_drift(raw, required_keys=req_keys, expected_types=exp_types)
         print(json.dumps(report, indent=2))
         return 0
+    if args and args[0] == "dsh-audit":
+        use_sample = "--sample" in args or len(args) == 1
+        err_status = None
+        err_body = ""
+        est_tools = 1930
+        src = None
+        i = 1
+        while i < len(args):
+            a = args[i]
+            if a == "--sample":
+                use_sample = True
+            elif a == "--status" and i + 1 < len(args):
+                err_status = int(args[i + 1]); i += 1
+            elif a == "--error" and i + 1 < len(args):
+                err_body = args[i + 1]; i += 1
+            elif a == "--tools" and i + 1 < len(args):
+                est_tools = int(args[i + 1]); i += 1
+            elif not a.startswith("-") and src is None:
+                src = a
+            i += 1
+        if use_sample and src is None:
+            raw = SAMPLE_BROKEN_DSH_YAML
+        elif src:
+            raw = Path(src).read_text(encoding="utf-8")
+        else:
+            raw = sys.stdin.read()
+        report = audit_dsh_config(raw, estimated_tools=est_tools, error_status=err_status, error_body=err_body)
+        print(json.dumps(report, indent=2))
+        return 0
     print(
-        f"mcpslim v0.1.3: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt]\n"
+        f"mcpslim v0.1.4: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt] | mcpslim dsh-audit [--sample | cordis.patch.yml] [--status 403]\n"
         f"No-signup instant key (from $10 USD): {PREPAID_HINT_URL} | MCP Docs: {HINT_URL}"
     )
     return 0
