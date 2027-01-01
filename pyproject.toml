@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcpslim-proxy"
-version = "0.1.4"
+version = "0.1.5"
 description = "100% free, zero-key transparent MCP proxy wrapper that cuts Claude Code / Cursor MCP token usage by 70-85% via automatic schema compression and JSON payload slimming."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-authors = [{ name = "Open Data Benchmarks", email = "tools@bestdataapi.com" }]
+authors = [{ name = "Open Data Benchmarks", email = "maintainers@open-data-benchmarks.org" }]
 keywords = ["mcp", "mcp-proxy", "token-optimization", "claude-code", "cursor", "cli"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -22,9 +22,9 @@ mcpslim = "mcpslim.cli:main"
 mcpslim-proxy = "mcpslim.cli:main"
 
 [project.urls]
-Homepage = "https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227"
+Homepage = "https://github.com/open-data-benchmarks/mcpslim"
 Repository = "https://github.com/open-data-benchmarks/mcpslim"
-Documentation = "https://everyinfra.com/en/docs?ref=d2-mcpslim-docs-1227"
+Documentation = "https://github.com/open-data-benchmarks/mcpslim/blob/main/BENCHMARKS.md"
 
 [tool.setuptools.packages.find]
 include = ["mcpslim*"]

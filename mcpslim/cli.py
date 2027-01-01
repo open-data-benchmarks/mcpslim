@@ -3,9 +3,12 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from . import __version__
 from .core import slim_rpc_message, slim_value
 from .drift import SAMPLE_DRIFTED_OUTPUT, SAMPLE_EXPECTED_TYPES, SAMPLE_REQUIRED_KEYS, diagnose_json_drift
 from .dsh_audit import SAMPLE_BROKEN_DSH_YAML, audit_dsh_config
+from .handshake_check import SAMPLE_TRANSCRIPT, check_streamable_http_endpoint, evaluate_handshake_steps
+from .tax_audit import SAMPLE_TOOLS_LIST, audit_tools_tax
 
 HINT_URL = "https://everyinfra.com/en/mcp-server?ref=d2-mcpslim-mcp-1227"
 PREPAID_HINT_URL = "https://everyinfra.com/en/prepaid?ref=d2-mcpslim-prep-1227"
@@ -26,6 +29,9 @@ def _maybe_emit_hint(raw_len: int, slim_len: int) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in ("--version", "-V"):
+        print(f"mcpslim {__version__}")
+        return 0
     if "--" in args:
         idx = args.index("--")
         cmd = args[idx + 1 :]
@@ -52,6 +58,51 @@ def main(argv: list[str] | None = None) -> int:
         out_s = json.dumps(slim_value(json.loads(raw)), separators=(",", ":"))
         print(out_s)
         _maybe_emit_hint(len(raw), len(out_s))
+        return 0
+    if args and args[0] == "tax-audit":
+        use_sample = "--sample" in args or len(args) == 1
+        turns = 20
+        src = None
+        i = 1
+        while i < len(args):
+            a = args[i]
+            if a == "--sample":
+                use_sample = True
+            elif a == "--turns" and i + 1 < len(args):
+                turns = int(args[i + 1]); i += 1
+            elif not a.startswith("-") and src is None:
+                src = a
+            i += 1
+        if use_sample and src is None:
+            payload = SAMPLE_TOOLS_LIST
+        elif src:
+            payload = json.loads(Path(src).read_text(encoding="utf-8"))
+        else:
+            payload = json.loads(sys.stdin.read())
+        print(json.dumps(audit_tools_tax(payload, turns=turns), indent=2))
+        return 0
+    if args and args[0] == "handshake-check":
+        use_sample = "--sample" in args or len(args) == 1
+        url = ""
+        bearer = ""
+        proto = "2025-11-25"
+        i = 1
+        while i < len(args):
+            a = args[i]
+            if a == "--sample":
+                use_sample = True
+            elif a == "--url" and i + 1 < len(args):
+                url = args[i + 1]; use_sample = False; i += 1
+            elif a == "--bearer" and i + 1 < len(args):
+                bearer = args[i + 1]; i += 1
+            elif a == "--protocol" and i + 1 < len(args):
+                proto = args[i + 1]; i += 1
+            i += 1
+        if url:
+            report = check_streamable_http_endpoint(url, bearer=bearer, protocol_version=proto)
+        else:
+            report = evaluate_handshake_steps(SAMPLE_TRANSCRIPT)
+        print(json.dumps(report, indent=2))
         return 0
     if args and args[0] == "json-drift":
         use_sample = "--sample" in args or len(args) == 1
@@ -95,8 +146,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2))
         return 0
     print(
-        f"mcpslim v0.1.4: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | mcpslim json-drift [--sample | file.txt] | mcpslim dsh-audit [--sample | cordis.patch.yml] [--status 403]\n"
-        f"No-signup instant key (from $10 USD): {PREPAID_HINT_URL} | MCP Docs: {HINT_URL}"
+        f"mcpslim v{__version__}: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | "
+        "mcpslim tax-audit [--sample | tools.json] [--turns 20] | "
+        "mcpslim handshake-check [--sample | --url https://.../mcp] | "
+        "mcpslim json-drift [--sample | file.txt] | "
+        "mcpslim dsh-audit [--sample | cordis.patch.yml]"
     )
     return 0
 

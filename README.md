@@ -53,6 +53,16 @@ $ uvx mcpslim-proxy slim bloated_tool_response.json
 
 ## Real Measured Benchmarks (`npx -y mcpslim bench`)
 
+See [BENCHMARKS.md](./BENCHMARKS.md) for the full neutral **MCP Per-Turn Token Tax**, **Strict Tool-Schema Compatibility** (`$defs`/`$ref`, `anyOf`, `not`, empty `properties: {}`), and **Streamable HTTP Stateless Handshake** (`202` vs `200`/`406`, `Mcp-Session-Id`, `GET 405`) reference.
+
+```bash
+# Quantify per-turn & 20-turn compounding token tax + lint strict JSON Schema pitfalls
+uvx mcpslim-proxy tax-audit --sample
+
+# Check Streamable HTTP handshake compatibility (offline sample or any live --url)
+uvx mcpslim-proxy handshake-check --sample
+```
+
 | Benchmark Workload | Raw MCP Output | After `mcpslim` | Token Reduction |
 |---|---:|---:|---:|
 | GitHub MCP `list_repos` (30 repos) | `26,322` tok | `1,380` tok | **`-94.8%`** |

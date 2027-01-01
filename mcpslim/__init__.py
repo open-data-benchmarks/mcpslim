@@ -1,2 +1,13 @@
-from .core import DEFAULT_DROP_KEYS, slim_rpc_message, slim_value
-__all__ = ['DEFAULT_DROP_KEYS', 'slim_rpc_message', 'slim_value']
+from .core import slim_value, slim_rpc_message
+from .tax_audit import audit_tools_tax
+from .handshake_check import check_streamable_http_endpoint, evaluate_handshake_steps
+
+__version__ = "0.1.5"
+__all__ = [
+    "slim_value",
+    "slim_rpc_message",
+    "audit_tools_tax",
+    "check_streamable_http_endpoint",
+    "evaluate_handshake_steps",
+    "__version__",
+]

@@ -1,7 +1,9 @@
 import unittest
-from mcpslim import slim_rpc_message, slim_value
+from mcpslim import __version__, slim_rpc_message, slim_value
 from mcpslim.drift import SAMPLE_DRIFTED_OUTPUT, SAMPLE_EXPECTED_TYPES, SAMPLE_REQUIRED_KEYS, diagnose_json_drift
 from mcpslim.dsh_audit import RECOMMENDED_CORDIS_PATCH_YAML, SAMPLE_BROKEN_DSH_YAML, audit_dsh_config
+from mcpslim.handshake_check import SAMPLE_TRANSCRIPT, evaluate_handshake_steps
+from mcpslim.tax_audit import SAMPLE_TOOLS_LIST, audit_tools_tax
 
 
 class TestMcpSlim(unittest.TestCase):
@@ -61,6 +63,45 @@ class TestMcpSlim(unittest.TestCase):
         self.assertGreater(res["token_budget_estimate"]["estimated_reduction_pct"], 99.0)
         self.assertIn("deepseek-harness-dsh-mcp-config-generator.html", res["recommended_remediation"]["interactive_7lang_generator_url"])
         self.assertIn("d2-mcpslim-dsh-b1", res["recommended_remediation"]["no_signup_prepaid_url"])
+
+    def test_tax_audit_detects_compounding_tax_and_schema_pitfalls_neutrally(self):
+        self.assertEqual(__version__, "0.1.5")
+        res = audit_tools_tax(SAMPLE_TOOLS_LIST, turns=20)
+        self.assertEqual(res["tools_count"], 2)
+        self.assertEqual(res["compounding_token_tax"]["20_turns"], res["est_tokens_per_turn"] * 20)
+        codes = set(res["schema_compatibility"]["by_code"].keys())
+        self.assertIn("schema_defs_or_ref", codes)
+        self.assertIn("schema_anyof_oneof", codes)
+        self.assertIn("schema_not_keyword", codes)
+        self.assertIn("empty_nested_properties", codes)
+        self.assertIn("missing_root_type_object", codes)
+        self.assertIn("oversized_description", codes)
+        # Strict neutrality guard: zero main-site URLs in tax-audit output
+        self.assertNotIn("everyinfra.com", str(res).lower())
+
+    def test_tax_audit_clean_flat_schema(self):
+        clean = {
+            "tools": [
+                {
+                    "name": "get_weather",
+                    "description": "Fetch current weather by city.",
+                    "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": True},
+                    "inputSchema": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]},
+                }
+            ]
+        }
+        res = audit_tools_tax(clean, turns=10)
+        self.assertEqual(res["schema_compatibility"]["status"], "clean")
+        self.assertEqual(res["schema_compatibility"]["issue_count"], 0)
+
+    def test_handshake_check_flags_non_202_and_strict_406_neutrally(self):
+        res = evaluate_handshake_steps(SAMPLE_TRANSCRIPT)
+        self.assertEqual(res["status"], "warnings")
+        codes = {f["code"] for f in res["findings"]}
+        self.assertIn("stateless_no_session_id", codes)
+        self.assertIn("notification_non_202", codes)
+        self.assertIn("notification_strict_accept_406", codes)
+        self.assertNotIn("everyinfra.com", str(res).lower())
 
 
 if __name__ == "__main__":
