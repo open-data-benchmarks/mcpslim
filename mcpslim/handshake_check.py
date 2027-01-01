@@ -7,6 +7,7 @@ Diagnoses stateless vs stateful Streamable HTTP handshake pitfalls affecting str
 3. POST notifications/initialized with `Accept: text/event-stream` only -> detects overly strict 406
 4. POST tools/list with negotiated `MCP-Protocol-Version` -> expects HTTP 200 + `result.tools`
 5. GET endpoint (standalone SSE probe) -> expects HTTP 405 Method Not Allowed or 200 text/event-stream
+6. POST tools/list with legacy `MCP-Protocol-Version: 2024-11-05` -> detects strict header rejection
 """
 from __future__ import annotations
 
@@ -14,6 +15,8 @@ import json
 import urllib.error
 import urllib.request
 from typing import Any
+
+from . import __version__
 
 SAMPLE_TRANSCRIPT: list[dict[str, Any]] = [
     {
@@ -49,7 +52,24 @@ SAMPLE_TRANSCRIPT: list[dict[str, Any]] = [
         "http_status": 405,
         "content_type": "application/json",
     },
+    {
+        "step": "tools_list_legacy_protocol_header",
+        "method": "POST",
+        "http_status": 200,
+        "content_type": "application/json",
+        "protocol_header": "2024-11-05",
+    },
 ]
+
+_REMEDIATION_BY_CODE: dict[str, str] = {
+    "initialize_failed": "Verify POST /mcp accepts JSON-RPC 2.0 initialize and returns HTTP 200 with protocolVersion and capabilities.",
+    "notification_non_202": "Return HTTP 202 Accepted with an empty body for JSON-RPC notifications (requests without an `id` field).",
+    "notification_strict_accept_406": "Bypass Accept content-type rejection for JSON-RPC notifications since HTTP 202 carries no response payload.",
+    "tools_list_failed": "Accept negotiated MCP-Protocol-Version headers on POST tools/list and return HTTP 200 with result.tools.",
+    "get_stream_unexpected_status": "Return HTTP 405 Method Not Allowed (with Allow: POST) when server-initiated GET SSE streams are not enabled.",
+    "protocol_version_header_rejected": "Accept older supported MCP-Protocol-Version headers (such as 2024-11-05) or negotiate gracefully instead of returning 400/406.",
+    "stateless_no_session_id": "Optional: emit an opaque Mcp-Session-Id header if supporting older stateful-assuming clients.",
+}
 
 
 def evaluate_handshake_steps(steps: list[dict[str, Any]]) -> dict[str, Any]:
@@ -119,20 +139,62 @@ def evaluate_handshake_steps(steps: list[dict[str, Any]]) -> dict[str, Any]:
             "detail": f"GET standalone SSE probe returned HTTP {get_sse.get('http_status')} (spec expects 200 text/event-stream or 405 Method Not Allowed).",
         })
 
+    legacy = by_step.get("tools_list_legacy_protocol_header") or {}
+    if legacy and legacy.get("http_status") in (400, 406):
+        findings.append({
+            "code": "protocol_version_header_rejected",
+            "severity": "medium",
+            "detail": (
+                f"POST tools/list with MCP-Protocol-Version: {legacy.get('protocol_header', '2024-11-05')} "
+                f"returned HTTP {legacy.get('http_status')}; older MCP clients may fail immediately after initialize."
+            ),
+        })
+
     severities = {f["severity"] for f in findings}
-    status = "critical" if "critical" in severities else ("warnings" if severities & {"high", "medium"} else "ok")
+    high_cnt = sum(1 for f in findings if f["severity"] == "high")
+    med_cnt = sum(1 for f in findings if f["severity"] == "medium")
+    if "critical" in severities:
+        status = "critical"
+        grade = "F"
+    elif high_cnt >= 2:
+        status = "warnings"
+        grade = "D"
+    elif high_cnt == 1:
+        status = "warnings"
+        grade = "C"
+    elif med_cnt >= 1:
+        status = "warnings"
+        grade = "B"
+    else:
+        status = "ok"
+        grade = "A"
+
+    remediation_steps = [
+        _REMEDIATION_BY_CODE[f["code"]]
+        for f in findings
+        if f["code"] in _REMEDIATION_BY_CODE
+    ]
+
     return {
         "tool": "mcpslim-handshake-check",
         "status": status,
+        "compatibility_grade": grade,
         "steps": steps,
         "finding_count": len(findings),
         "findings": findings,
+        "remediation_steps": remediation_steps,
     }
 
 
-def _http_probe(method: str, url: str, body: dict | None = None, headers: dict[str, str] | None = None, timeout: float = 12.0) -> tuple[int, dict[str, str], str]:
+def _http_probe(
+    method: str,
+    url: str,
+    body: dict | None = None,
+    headers: dict[str, str] | None = None,
+    timeout: float = 12.0,
+) -> tuple[int, dict[str, str], str]:
     data = json.dumps(body).encode("utf-8") if body is not None else None
-    hdrs = {"User-Agent": "mcpslim-handshake-check/0.1.5", **(headers or {})}
+    hdrs = {"User-Agent": f"mcpslim-handshake-check/{__version__}", **(headers or {})}
     if data is not None:
         hdrs.setdefault("Content-Type", "application/json")
     req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
@@ -143,7 +205,13 @@ def _http_probe(method: str, url: str, body: dict | None = None, headers: dict[s
         return e.code, {k.lower(): v for k, v in e.headers.items()}, e.read().decode("utf-8", "ignore")
 
 
-def check_streamable_http_endpoint(url: str, *, bearer: str = "", protocol_version: str = "2025-11-25", timeout: float = 12.0) -> dict[str, Any]:
+def check_streamable_http_endpoint(
+    url: str,
+    *,
+    bearer: str = "",
+    protocol_version: str = "2025-11-25",
+    timeout: float = 12.0,
+) -> dict[str, Any]:
     """Run read-only Streamable HTTP handshake checks against a live MCP endpoint."""
     auth_hdr = {"Authorization": f"Bearer {bearer}"} if bearer else {}
     steps: list[dict[str, Any]] = []
@@ -158,7 +226,7 @@ def check_streamable_http_endpoint(url: str, *, bearer: str = "", protocol_versi
             "params": {
                 "protocolVersion": protocol_version,
                 "capabilities": {},
-                "clientInfo": {"name": "mcpslim-handshake-check", "version": "0.1.5"},
+                "clientInfo": {"name": "mcpslim-handshake-check", "version": __version__},
             },
         },
         {**auth_hdr, "Accept": "application/json, text/event-stream"},
@@ -246,6 +314,22 @@ def check_streamable_http_endpoint(url: str, *, bearer: str = "", protocol_versi
         "http_status": st5,
         "content_type": h5.get("content-type", ""),
     })
+
+    if negotiated != "2024-11-05":
+        st6, h6, _ = _http_probe(
+            "POST",
+            url,
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/list", "params": {}},
+            {**auth_hdr, **sess_hdr, "MCP-Protocol-Version": "2024-11-05", "Accept": "application/json, text/event-stream"},
+            timeout=timeout,
+        )
+        steps.append({
+            "step": "tools_list_legacy_protocol_header",
+            "method": "POST",
+            "http_status": st6,
+            "content_type": h6.get("content-type", ""),
+            "protocol_header": "2024-11-05",
+        })
 
     res = evaluate_handshake_steps(steps)
     res["target_url"] = url

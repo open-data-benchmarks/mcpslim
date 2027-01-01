@@ -1,12 +1,12 @@
 """Offline MCP Per-Turn Token Tax & Strict Tool-Schema Compatibility Auditor.
 
 100% neutral, zero-dependency diagnostic tool for MCP `tools/list` payloads:
-- Quantifies upfront and multi-turn compounding token tax (1, 10, 20 turns vs 128K / 200K windows)
-  and projected savings after `mcpslim` schema compression.
+- Quantifies upfront and multi-turn compounding token tax (1, 10, 20 turns vs 128K / 200K windows),
+  `outputSchema` share, optional CI `--budget` compliance, and projected savings after `mcpslim` compression.
 - Audits JSON Schema constructs known to break strict clients (Rust `rmcp` / Codex / local GBNF /
   OpenAI-compatible tool-calling proxies): missing `type`, `anyOf`/`oneOf` nullable traps,
   `$defs`/`$ref` indirection, empty nested `properties: {}`, `{"not": {}}`, oversized descriptions,
-  and missing tool annotations.
+  oversized `outputSchema` definitions, and missing tool annotations.
 """
 from __future__ import annotations
 
@@ -104,7 +104,12 @@ def _walk_schema(node: Any, path: str, issues: list[dict[str, str]], tool_name: 
                     _walk_schema(item, f"{path}.{key}[{idx}]", issues, tool_name)
 
 
-def audit_tools_tax(payload: dict[str, Any] | list[dict[str, Any]], *, turns: int = 20) -> dict[str, Any]:
+def audit_tools_tax(
+    payload: dict[str, Any] | list[dict[str, Any]],
+    *,
+    turns: int = 20,
+    budget_tokens: int | None = None,
+) -> dict[str, Any]:
     """Audit an MCP `tools/list` JSON-RPC envelope, result object, or raw list of tool definitions."""
     if isinstance(payload, list):
         tools = payload
@@ -129,6 +134,7 @@ def audit_tools_tax(payload: dict[str, Any] | list[dict[str, Any]], *, turns: in
 
     issues: list[dict[str, str]] = []
     per_tool: list[dict[str, Any]] = []
+    total_output_schema_tokens = 0
     for t in tools:
         if not isinstance(t, dict):
             continue
@@ -137,6 +143,23 @@ def audit_tools_tax(payload: dict[str, Any] | list[dict[str, Any]], *, turns: in
         t_tok = _est_tokens(t_json)
         desc = str(t.get("description") or "")
         schema = t.get("inputSchema")
+        out_schema = t.get("outputSchema")
+        out_tok = 0
+        if isinstance(out_schema, dict) and out_schema:
+            out_tok = _est_tokens(json.dumps(out_schema, separators=(",", ":"), ensure_ascii=False))
+            total_output_schema_tokens += out_tok
+            out_share = round(out_tok / t_tok * 100.0, 1) if t_tok > 0 else 0.0
+            if out_share >= 25.0 and out_tok >= 80:
+                issues.append({
+                    "tool": name,
+                    "code": "oversized_output_schema",
+                    "severity": "medium",
+                    "path": "outputSchema",
+                    "detail": (
+                        f"outputSchema consumes {out_tok} tokens ({out_share}% of tool schema) on every turn; "
+                        "trim redundant output fields or omit non-essential outputSchema definitions."
+                    ),
+                })
         if len(desc) > 500:
             issues.append({
                 "tool": name,
@@ -171,18 +194,29 @@ def audit_tools_tax(payload: dict[str, Any] | list[dict[str, Any]], *, turns: in
                 "path": "annotations",
                 "detail": "Missing MCP tool annotations (readOnlyHint / destructiveHint / openWorldHint).",
             })
-        per_tool.append({"name": name, "est_tokens_per_turn": t_tok, "description_chars": len(desc)})
+        per_tool.append({
+            "name": name,
+            "est_tokens_per_turn": t_tok,
+            "output_schema_tokens": out_tok,
+            "description_chars": len(desc),
+        })
 
     per_tool.sort(key=lambda x: -x["est_tokens_per_turn"])
     by_code: dict[str, int] = {}
     for iss in issues:
         by_code[iss["code"]] = by_code.get(iss["code"], 0) + 1
 
-    return {
+    output_schema_share_pct = round(total_output_schema_tokens / raw_tokens * 100.0, 1) if raw_tokens > 0 else 0.0
+
+    report: dict[str, Any] = {
         "tool": "mcpslim-tax-audit",
         "tools_count": len(per_tool),
         "raw_schema_bytes": len(raw_json.encode("utf-8")),
         "est_tokens_per_turn": raw_tokens,
+        "output_schema_breakdown": {
+            "est_tokens_per_turn": total_output_schema_tokens,
+            "share_of_total_pct": output_schema_share_pct,
+        },
         "compounding_token_tax": {
             "1_turn": raw_tokens,
             "10_turns": raw_tokens * 10,
@@ -204,3 +238,16 @@ def audit_tools_tax(payload: dict[str, Any] | list[dict[str, Any]], *, turns: in
         },
         "heaviest_tools": per_tool[:10],
     }
+
+    if budget_tokens is not None:
+        budget_int = max(1, int(budget_tokens))
+        report["budget_check"] = {
+            "budget_tokens": budget_int,
+            "est_tokens_per_turn": raw_tokens,
+            "after_mcpslim_tokens": slim_tokens,
+            "passed_raw": raw_tokens <= budget_int,
+            "passed_after_mcpslim": slim_tokens <= budget_int,
+            "overage_tokens": max(0, raw_tokens - budget_int),
+        }
+
+    return report

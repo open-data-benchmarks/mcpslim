@@ -1,5 +1,8 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 from mcpslim import __version__, slim_rpc_message, slim_value
+from mcpslim.cli import main as cli_main
 from mcpslim.drift import SAMPLE_DRIFTED_OUTPUT, SAMPLE_EXPECTED_TYPES, SAMPLE_REQUIRED_KEYS, diagnose_json_drift
 from mcpslim.dsh_audit import RECOMMENDED_CORDIS_PATCH_YAML, SAMPLE_BROKEN_DSH_YAML, audit_dsh_config
 from mcpslim.handshake_check import SAMPLE_TRANSCRIPT, evaluate_handshake_steps
@@ -65,10 +68,12 @@ class TestMcpSlim(unittest.TestCase):
         self.assertIn("d2-mcpslim-dsh-b1", res["recommended_remediation"]["no_signup_prepaid_url"])
 
     def test_tax_audit_detects_compounding_tax_and_schema_pitfalls_neutrally(self):
-        self.assertEqual(__version__, "0.1.5")
-        res = audit_tools_tax(SAMPLE_TOOLS_LIST, turns=20)
+        self.assertEqual(__version__, "0.1.6")
+        res = audit_tools_tax(SAMPLE_TOOLS_LIST, turns=20, budget_tokens=100)
         self.assertEqual(res["tools_count"], 2)
         self.assertEqual(res["compounding_token_tax"]["20_turns"], res["est_tokens_per_turn"] * 20)
+        self.assertIn("output_schema_breakdown", res)
+        self.assertFalse(res["budget_check"]["passed_raw"])
         codes = set(res["schema_compatibility"]["by_code"].keys())
         self.assertIn("schema_defs_or_ref", codes)
         self.assertIn("schema_anyof_oneof", codes)
@@ -76,8 +81,35 @@ class TestMcpSlim(unittest.TestCase):
         self.assertIn("empty_nested_properties", codes)
         self.assertIn("missing_root_type_object", codes)
         self.assertIn("oversized_description", codes)
-        # Strict neutrality guard: zero main-site URLs in tax-audit output
+        # Strict neutrality guard: zero main-site or cross-layer URLs in tax-audit output
         self.assertNotIn("everyinfra.com", str(res).lower())
+        self.assertNotIn("bestdataapi", str(res).lower())
+
+    def test_tax_audit_output_schema_bloat_and_cli_budget_gate(self):
+        heavy_out = {
+            "tools": [
+                {
+                    "name": "read_graph",
+                    "description": "Read entity graph.",
+                    "annotations": {"readOnlyHint": True},
+                    "inputSchema": {"type": "object", "properties": {}},
+                    "outputSchema": {
+                        "type": "object",
+                        "properties": {
+                            f"field_{i}": {"type": "string", "description": "Verbose repeated output field description."}
+                            for i in range(12)
+                        },
+                    },
+                }
+            ]
+        }
+        res = audit_tools_tax(heavy_out, turns=20, budget_tokens=50)
+        self.assertGreater(res["output_schema_breakdown"]["share_of_total_pct"], 50.0)
+        self.assertIn("oversized_output_schema", res["schema_compatibility"]["by_code"])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli_main(["tax-audit", "--sample", "--budget", "50"])
+        self.assertEqual(rc, 2)
 
     def test_tax_audit_clean_flat_schema(self):
         clean = {
@@ -90,18 +122,39 @@ class TestMcpSlim(unittest.TestCase):
                 }
             ]
         }
-        res = audit_tools_tax(clean, turns=10)
+        res = audit_tools_tax(clean, turns=10, budget_tokens=500)
         self.assertEqual(res["schema_compatibility"]["status"], "clean")
         self.assertEqual(res["schema_compatibility"]["issue_count"], 0)
+        self.assertTrue(res["budget_check"]["passed_raw"])
 
     def test_handshake_check_flags_non_202_and_strict_406_neutrally(self):
         res = evaluate_handshake_steps(SAMPLE_TRANSCRIPT)
         self.assertEqual(res["status"], "warnings")
+        self.assertEqual(res["compatibility_grade"], "C")
+        self.assertGreaterEqual(len(res["remediation_steps"]), 2)
         codes = {f["code"] for f in res["findings"]}
         self.assertIn("stateless_no_session_id", codes)
         self.assertIn("notification_non_202", codes)
         self.assertIn("notification_strict_accept_406", codes)
         self.assertNotIn("everyinfra.com", str(res).lower())
+        self.assertNotIn("bestdataapi", str(res).lower())
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli_main(["handshake-check", "--sample", "--strict"])
+        self.assertEqual(rc, 2)
+
+    def test_handshake_check_flags_legacy_protocol_rejection(self):
+        steps = [
+            {"step": "initialize", "http_status": 200, "mcp_session_id": "sess-1"},
+            {"step": "notifications_initialized_json_sse", "http_status": 202},
+            {"step": "notifications_initialized_sse_only_accept", "http_status": 202},
+            {"step": "tools_list", "http_status": 200},
+            {"step": "get_sse_stream", "http_status": 405},
+            {"step": "tools_list_legacy_protocol_header", "http_status": 400, "protocol_header": "2024-11-05"},
+        ]
+        res = evaluate_handshake_steps(steps)
+        self.assertEqual(res["compatibility_grade"], "B")
+        self.assertIn("protocol_version_header_rejected", {f["code"] for f in res["findings"]})
 
 
 if __name__ == "__main__":

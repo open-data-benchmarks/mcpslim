@@ -62,6 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] == "tax-audit":
         use_sample = "--sample" in args or len(args) == 1
         turns = 20
+        budget = None
         src = None
         i = 1
         while i < len(args):
@@ -70,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
                 use_sample = True
             elif a == "--turns" and i + 1 < len(args):
                 turns = int(args[i + 1]); i += 1
+            elif a == "--budget" and i + 1 < len(args):
+                budget = int(args[i + 1]); i += 1
             elif not a.startswith("-") and src is None:
                 src = a
             i += 1
@@ -79,10 +82,14 @@ def main(argv: list[str] | None = None) -> int:
             payload = json.loads(Path(src).read_text(encoding="utf-8"))
         else:
             payload = json.loads(sys.stdin.read())
-        print(json.dumps(audit_tools_tax(payload, turns=turns), indent=2))
+        report = audit_tools_tax(payload, turns=turns, budget_tokens=budget)
+        print(json.dumps(report, indent=2))
+        if budget is not None and not report["budget_check"]["passed_raw"]:
+            return 2
         return 0
     if args and args[0] == "handshake-check":
         use_sample = "--sample" in args or len(args) == 1
+        strict = False
         url = ""
         bearer = ""
         proto = "2025-11-25"
@@ -91,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
             a = args[i]
             if a == "--sample":
                 use_sample = True
+            elif a == "--strict":
+                strict = True
             elif a == "--url" and i + 1 < len(args):
                 url = args[i + 1]; use_sample = False; i += 1
             elif a == "--bearer" and i + 1 < len(args):
@@ -103,6 +112,8 @@ def main(argv: list[str] | None = None) -> int:
         else:
             report = evaluate_handshake_steps(SAMPLE_TRANSCRIPT)
         print(json.dumps(report, indent=2))
+        if strict and report.get("status") != "ok":
+            return 2
         return 0
     if args and args[0] == "json-drift":
         use_sample = "--sample" in args or len(args) == 1
@@ -147,8 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     print(
         f"mcpslim v{__version__}: mcpslim -- <mcp-cmd> [args...] | mcpslim slim [file.json] | "
-        "mcpslim tax-audit [--sample | tools.json] [--turns 20] | "
-        "mcpslim handshake-check [--sample | --url https://.../mcp] | "
+        "mcpslim tax-audit [--sample | tools.json] [--turns 20] [--budget 4000] | "
+        "mcpslim handshake-check [--sample | --url https://.../mcp] [--strict] | "
         "mcpslim json-drift [--sample | file.txt] | "
         "mcpslim dsh-audit [--sample | cordis.patch.yml]"
     )

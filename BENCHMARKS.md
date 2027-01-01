@@ -66,6 +66,28 @@ Test any Streamable HTTP endpoint read-only in one command:
 # Offline diagnostic smoke test
 uvx mcpslim-proxy handshake-check --sample
 
-# Live read-only check against any Streamable HTTP MCP server
-uvx mcpslim-proxy handshake-check --url https://your-mcp-server.example.com/mcp
+# Live read-only check against any Streamable HTTP MCP server (exit 2 on strict failures in CI)
+uvx mcpslim-proxy handshake-check --url https://your-mcp-server.example.com/mcp --strict
+
+# Enforce a per-turn schema token budget in CI (exit 2 if exceeded)
+uvx mcpslim-proxy tax-audit ./tools_list.json --turns 20 --budget 4000
 ```
+
+---
+
+## 4. 2027 Live 7-Server Stdio & 3-Endpoint Streamable HTTP Benchmark
+
+Reproducible measurements captured on `2027-01-01` via `mcpslim-proxy` (full raw JSON, reproduction script, and report published in [`open-data-benchmarks/mcp-servers-reliability-benchmark-2026`](https://github.com/open-data-benchmarks/mcp-servers-reliability-benchmark-2026/blob/main/reports/mcp_token_tax_benchmark_2027.md)):
+
+| Public MCP Server (Live Stdio `tools/list`) | Tools | Raw Tok/Turn | After `mcpslim` | Reduction | 20-Turn Savings | Notable Schema Finding |
+|---|---:|---:|---:|---:|---:|---|
+| `@antv/mcp-server-chart` | 27 | `14,968` | `14,322` | `-4.3%` | `12,920` tok | Heavy chart enum specs |
+| `chrome-devtools-mcp` | 38 | `9,576` | `8,741` | `-8.7%` | `16,700` tok | 3 strict-schema lints |
+| `@modelcontextprotocol/server-everything` | 16 | `6,431` | `1,958` | **`-69.6%`** | `89,460` tok | 5 strict-schema lints |
+| `@modelcontextprotocol/server-filesystem` | 18 | `5,692` | `3,290` | **`-42.2%`** | `48,040` tok | Redundant descriptions |
+| `@playwright/mcp` | 25 | `5,467` | `5,321` | `-2.7%` | `2,920` tok | 7 lints (incl. 5 `anyOf`) |
+| `@modelcontextprotocol/server-memory` | 9 | `3,935` | `1,924` | **`-51.1%`** | `40,220` tok | **`outputSchema` = `37.9%`** of schema tokens |
+| `@modelcontextprotocol/server-sequential-thinking` | 1 | `703` | `359` | **`-48.9%`** | `6,880` tok | Long inline prompt guidance |
+| **Combined 7-Server Workspace** | **134** | **`46,772`** | **`35,923`** | **`-23.2%`** | **`216,980` tok** | `outputSchema` + verbose prose dominate bloat |
+
+In parallel read-only Streamable HTTP probes across `3` public MCP endpoints, `3/3` returned `HTTP 406 Not Acceptable` when `POST notifications/initialized` carried `Accept: text/event-stream` only — now flagged automatically by `mcpslim handshake-check --strict`.
